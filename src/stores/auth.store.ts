@@ -6,7 +6,7 @@ import { UserBasicType } from '@/types/shared/user-basic.type';
 
 type UserState = {
     user: UserBasicType | null
-    setUser: (user: UserBasicType) => void
+    setUser: (user: UserBasicType | null) => void
     clearUser: () => void
 }
 

@@ -1,20 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, LoginInput } from "@/lib/validation/loginSchema";
-import authService from "@/services/auth.service";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { setToken } from "@/utils/token";
-import { useUserStore } from "@/stores/auth.store";
-
+import { useAuth } from "@/hooks/useAuth";
+import { toast } from "sonner";
 export default function LoginPage() {
-    const setUser = useUserStore((state) => state.setUser);
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string>("");
-    const router = useRouter();
+    const { login, isLoading, error, setError } = useAuth();
 
     const {
         register,
@@ -25,22 +18,11 @@ export default function LoginPage() {
     });
 
     const onSubmit = async (data: LoginInput) => {
-        try {
-            setIsLoading(true);
-            setError("");
-
-            const response = await authService.login(data);
-            console.log(response, "+++++")
-            if (response.code == 200 && response.status) {
-                setToken(response.data.accessToken);
-                setUser(response.data.user);
-                router.push("/");
-            }
-
-        } catch (err: any) {
-            setError(err.response?.data?.message || "Đăng nhập thất bại. Vui lòng thử lại.");
-        } finally {
-            setIsLoading(false);
+        const result = await login(data);
+        if (result.success) {
+            toast.success("Đăng nhập thành công!");
+        } else {
+            toast.error(result.error || "Đăng nhập thất bại");
         }
     };
 

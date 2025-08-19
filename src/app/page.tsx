@@ -37,7 +37,7 @@ export default function Home() {
             <span className="text-blue-600"> SFVN System</span>
           </h1>
           <p className="mt-3 max-w-md mx-auto text-base text-gray-500 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
-            Hệ thống quản lý hiện đại với giao diện đẹp mắt và chức năng đầy đủ. 
+            Hệ thống quản lý hiện đại với giao diện đẹp mắt và chức năng đầy đủ.
             Đăng ký ngay hôm nay để trải nghiệm các tính năng tuyệt vời.
           </p>
           <div className="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">
