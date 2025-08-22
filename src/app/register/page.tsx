@@ -22,7 +22,6 @@ export default function RegisterPage() {
 
         if (result.success) {
             toast.success("Đăng ký thành công! Bạn có thể đăng nhập ngay bây giờ.");
-
             // Redirect về trang đăng nhập sau 2 giây
             setTimeout(() => {
                 window.location.href = "/login";

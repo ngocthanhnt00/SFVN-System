@@ -2,7 +2,7 @@ import apiClient from "@/config/axios/axios";
 import { PUBLIC_ENDPOINTS } from "@/types/common";
 import { IApiSuccessResponse } from "@/types/interfaces/api-response.interface";
 import { IForgotPasswordPayload, ILoginPayload, ILoginResponse, IRegisterPayload, IRegisterResponse, IResetPasswordPayload } from "@/types/interfaces/auth.interface";
-import { responseJson } from "@/utils/response/responseJson";
+
 
 
 class AuthService {

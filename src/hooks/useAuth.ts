@@ -25,7 +25,7 @@ export const useAuth = () => {
                 setToken(response.data.accessToken);
 
                 // Cập nhật user info
-                setUser(response.data);
+                setUser(response.data.user);
 
                 // Redirect với delay nhỏ để UX tốt hơn
                 setTimeout(() => {
